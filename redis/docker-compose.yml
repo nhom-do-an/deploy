@@ -1,0 +1,30 @@
+services:
+  redis:
+    build:
+      context: .
+    env_file:
+      - .env
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "5"
+        max-size: "10m"
+    container_name: "redis"
+    # user: rename
+    ports:
+      # <Port exposed> : < Redis Port running inside container>
+      - "${DB_PORT}:6379"
+    expose:
+      # Opens port 6379 on the container
+      - "6379"
+    volumes:
+      - redis-vol:/data
+    networks: # Networks to join (Services on the same network can communicate with each other using their name)
+      - redis_net
+networks:
+  redis_net:
+    driver: bridge
+    name: redis_net
+volumes:
+  redis-vol:

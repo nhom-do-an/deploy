@@ -1,0 +1,24 @@
+services:
+  possql-db:
+    container_name: possql
+    image: postgres:14.6-alpine
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      PGDATA: /data/postgres
+    ports:
+      - "${DB_PORT}:5432"
+    networks:
+      - posg_net
+    volumes:
+      - posg_vol:/data/postgres
+
+networks:
+  posg_net:
+    driver: bridge
+    name: posg_net
+
+volumes:
+  posg_vol:

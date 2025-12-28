@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: rabbitmq
+    restart: always
+    environment:
+      - RABBITMQ_DEFAULT_USER=${USER_QUEUE}
+      - RABBITMQ_DEFAULT_PASS=${PASS_QUEUE}
+    ports:
+      - "5672:5672"       # AMQP Protocol
+      - "15672:15672"     # Management UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - rabbitmq_net
+
+networks:
+  rabbitmq_net:
+    driver: bridge
+    name: rabbitmq_net
+volumes:
+  rabbitmq_data:
